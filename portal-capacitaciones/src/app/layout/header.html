@@ -1,0 +1,16 @@
+<header class="w-full bg-white shadow">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a routerLink="/" class="text-xl font-semibold text-blue-700">Portal Capacitaciones</a>
+    <nav class="flex gap-4">
+      <a routerLink="/dashboard" class="text-gray-700 hover:text-blue-700">Inicio</a>
+      <a routerLink="/dashboard/courses" class="text-gray-700 hover:text-blue-700">Cursos</a>
+      <a routerLink="/dashboard/progress" class="text-gray-700 hover:text-blue-700">Progreso</a>
+      @if (isAdmin()) { <a routerLink="/dashboard/admin" class="text-gray-700 hover:text-blue-700">Admin</a> }
+    </nav>
+    <div class="flex items-center gap-3">
+      @if (auth.user()) { <span class="text-gray-700">Hola, {{ auth.user()?.username }}</span> }
+      @if (!auth.isAuthenticated()) { <a routerLink="/auth" class="px-3 py-2 rounded bg-gray-100 hover:bg-gray-200">Login</a> }
+      @if (auth.isAuthenticated()) { <button class="px-3 py-2 rounded bg-gray-100 hover:bg-gray-200" (click)="logout()">Salir</button> }
+    </div>
+  </div>
+</header>

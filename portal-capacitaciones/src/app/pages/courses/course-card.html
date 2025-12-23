@@ -1,0 +1,21 @@
+<div class="rounded border bg-white p-4 flex flex-col gap-2">
+  <div class="flex justify-between items-center">
+    <h3 class="text-lg font-semibold">{{ course().title }}</h3>
+    <span class="text-xs px-2 py-1 rounded bg-gray-100">{{ course().module }}</span>
+  </div>
+  <p class="text-sm text-gray-600">{{ course().description || 'Sin descripción' }}</p>
+  <div class="flex items-center gap-2">
+    @if (!course().status) {
+      <button class="px-3 py-1 rounded bg-blue-600 text-white hover:bg-blue-700" (click)="start.emit(course().id)">Iniciar</button>
+    }
+    @if (course().status==='STARTED') {
+      <button class="px-3 py-1 rounded bg-green-600 text-white hover:bg-green-700" (click)="complete.emit(course().id)">Completar</button>
+    }
+    @if (course().status==='COMPLETED') {
+    <span class="ml-auto inline-flex items-center gap-1 text-yellow-700">
+      🏅 Insignia
+      @if (course().badgeUrl) { <img [src]="course().badgeUrl" alt="badge" class="h-6 w-6 rounded"/> }
+    </span>
+    }
+  </div>
+</div>
